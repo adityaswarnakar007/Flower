@@ -3,20 +3,21 @@
 html, body {
   margin: 0;
   height: 100%;
-  background: #000;
+  background: #04030a;
 }
 
 .stage {
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;           /* mobile: follows the address bar */
+  min-height: 100dvh;           /* phones: follows the address bar */
   overflow: hidden;
-  background: #000;
+  background: #04030a;
   color: #f6eef2;
   font-family: Inter, system-ui, sans-serif;
   touch-action: none;           /* finger drags turn the bouquet */
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #garden {
@@ -40,27 +41,29 @@ html, body {
   gap: clamp(6px, 1.4vh, 12px);
   text-align: center;
   text-shadow: 0 0 18px #000, 0 0 6px #000;
+  pointer-events: none;         /* taps fall through to the stardust… */
 }
+.message button { pointer-events: auto; }   /* …except the button */
 
 .message h1 {
   margin: 0;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 400;
   font-style: italic;
-  font-size: clamp(40px, min(7vw, 9vh), 88px);
+  font-size: clamp(42px, min(7.5vw, 9.5vh), 96px);
   line-height: 1;
-  color: #fff;
-  animation: rise 1.6s ease-out 3.2s both;
+  color: #ffd1e6;
+  animation: rise 1.6s ease-out 3.4s both, shimmer 8s ease-in-out 3.4s infinite;
 }
 
 .message .note {
   margin: 0;
-  max-width: 520px;
+  max-width: 540px;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(18px, 2.4vw, 22px);
+  font-size: clamp(18px, 2.4vw, 23px);
   line-height: 1.4;
-  color: #eee3ee;
-  animation: rise 1.6s ease-out 3.8s both;
+  color: #efe4f2;
+  animation: rise 1.6s ease-out 4s both;
 }
 
 .actions {
@@ -70,28 +73,47 @@ html, body {
   align-items: center;
   gap: 8px 16px;
   margin-top: 4px;
-  animation: rise 1.6s ease-out 4.4s both;
+  animation: rise 1.6s ease-out 4.6s both;
 }
 
 .again {
   min-height: 46px;
   padding: 0 22px;
-  border: 1px solid rgba(255, 255, 255, .35);
+  border: 1px solid rgba(255, 220, 240, .45);
   border-radius: 999px;
-  background: rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .07);
   color: #fff;
   font: 500 14px Inter, system-ui, sans-serif;
   cursor: pointer;
   transition: background .2s;
 }
-.again:hover { background: rgba(255, 255, 255, .14); }
+.again:hover { background: rgba(255, 255, 255, .16); }
 .again:focus-visible { outline: 2px solid #f4b8cf; outline-offset: 4px; }
 
-.hint { font-size: 13px; color: #b9aec4; }
+.hint {
+  font-size: 13px;
+  color: #c3b4d2;
+  animation: glint 3s ease-in-out infinite;
+}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  0%, 100% { color: #ffd1e6; text-shadow: 0 0 24px rgba(255, 120, 190, .7); }
+  33%      { color: #dcc8ff; text-shadow: 0 0 28px rgba(160, 120, 255, .75); }
+  66%      { color: #ffe8b0; text-shadow: 0 0 26px rgba(255, 200, 110, .7); }
+}
+@keyframes glint {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+/* small phones */
+@media (max-width: 420px) {
+  .hint { font-size: 12px; }
+  .again { padding: 0 18px; }
 }
 
 /* phone turned sideways: give the flowers room */
@@ -100,5 +122,5 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .message h1, .message .note, .actions { animation-duration: .01s; animation-delay: 0s; }
+  * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
