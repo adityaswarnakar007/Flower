@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;           /* mobile: follows the address bar */
+  overflow: hidden;
+  background: #000;
+  color: #f6eef2;
+  font-family: Inter, system-ui, sans-serif;
+  touch-action: none;           /* finger drags turn the bouquet */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#garden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.message {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 20px calc(clamp(16px, 5vh, 44px) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4vh, 12px);
+  text-align: center;
+  text-shadow: 0 0 18px #000, 0 0 6px #000;
+}
+
+.message h1 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(40px, min(7vw, 9vh), 88px);
+  line-height: 1;
+  color: #fff;
+  animation: rise 1.6s ease-out 3.2s both;
+}
+
+.message .note {
+  margin: 0;
+  max-width: 520px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.4;
+  color: #eee3ee;
+  animation: rise 1.6s ease-out 3.8s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 4px;
+  animation: rise 1.6s ease-out 4.4s both;
+}
+
+.again {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font: 500 14px Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .2s;
+}
+.again:hover { background: rgba(255, 255, 255, .14); }
+.again:focus-visible { outline: 2px solid #f4b8cf; outline-offset: 4px; }
+
+.hint { font-size: 13px; color: #b9aec4; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* phone turned sideways: give the flowers room */
+@media (max-height: 520px) and (orientation: landscape) {
+  .message .note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message h1, .message .note, .actions { animation-duration: .01s; animation-delay: 0s; }
+}
